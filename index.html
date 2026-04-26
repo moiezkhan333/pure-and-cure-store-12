@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pure & Cure Cosmetics — Nature's Power</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --dark: #060d0a;
+      --green-deep: #0a2218;
+      --green-mid: #134d2e;
+      --green-bright: #27a96c;
+      --green-neon: #4bff9f;
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --white: #f4f9f6;
+      --cream: #e8f0ea;
+      --text-muted: #8aad9a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===================== NOISE TEXTURE OVERLAY ===================== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(20px);
+      background: rgba(6,13,10,0.85);
+      border-bottom: 1px solid rgba(39,169,108,0.15);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--green-bright); }
+
+    nav ul {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    nav ul a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover { color: var(--green-bright); }
+
+    .nav-cta {
+      background: var(--green-bright);
+      color: var(--dark) !important;
+      padding: 9px 22px;
+      border-radius: 30px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover { background: var(--green-neon) !important; color: var(--dark) !important; }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5% 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 60% 50%, rgba(19,77,46,0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 20% 30%, rgba(39,169,108,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(10,34,24,0.6) 0%, transparent 70%),
+        linear-gradient(160deg, #060d0a 0%, #0a2218 40%, #060d0a 100%);
+    }
+
+    /* Leaf particles */
+    .leaf {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 50% 0;
+      background: var(--green-bright);
+      opacity: 0;
+      animation: floatLeaf 8s infinite ease-in-out;
+    }
+
+    @keyframes floatLeaf {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(39,169,108,0.15);
+      border: 1px solid rgba(39,169,108,0.4);
+      color: var(--green-bright);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+
+    .hero-title .accent { color: var(--green-bright); }
+    .hero-title .gold { color: var(--gold-light); }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 440px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-bright), var(--green-neon));
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 30px rgba(39,169,108,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(75,255,159,0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(39,169,108,0.4);
+      color: var(--green-bright);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 14px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(39,169,108,0.1);
+      border-color: var(--green-bright);
+    }
+
+    /* Hero product image side */
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(500px, 45vw);
+      z-index: 2;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+
+    .hero-product-card {
+      background: linear-gradient(145deg, rgba(19,77,46,0.5), rgba(10,34,24,0.8));
+      border: 1px solid rgba(39,169,108,0.25);
+      border-radius: 24px;
+      padding: 40px 36px;
+      backdrop-filter: blur(20px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-product-card::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -40%;
+      width: 180%;
+      height: 180%;
+      background: radial-gradient(circle, rgba(39,169,108,0.08) 0%, transparent 60%);
+      animation: pulse 4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .product-jar-placeholder {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 24px;
+      background: linear-gradient(145deg, #1a4d32, #0d2b1c);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      border: 2px solid rgba(39,169,108,0.3);
+      box-shadow: 0 0 60px rgba(39,169,108,0.2), inset 0 0 30px rgba(0,0,0,0.3);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .product-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .product-card-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(39,169,108,0.2);
+    }
+
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green-bright);
+    }
+    .stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ===================== FEATURES STRIP ===================== */
+    .features-strip {
+      background: linear-gradient(90deg, var(--green-deep), rgba(19,77,46,0.6), var(--green-deep));
+      border-top: 1px solid rgba(39,169,108,0.2);
+      border-bottom: 1px solid rgba(39,169,108,0.2);
+      padding: 20px 5%;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+    }
+
+    .strip-icon { font-size: 1.1rem; }
+
+    /* ===================== PRODUCTS SECTION ===================== */
+    #products {
+      padding: 100px 5%;
+      position: relative;
+    }
+
+    #products::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(19,77,46,0.3) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--green-bright);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, rgba(19,77,46,0.3), rgba(10,20,15,0.8));
+      border: 1px solid rgba(39,169,108,0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(39,169,108,0.2);
+      border-color: rgba(39,169,108,0.4);
+    }
+
+    .product-img-area {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-img-area::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(39,169,108,0.15) 0%, transparent 70%);
+    }
+
+    .product-img-area.bg-1 { background: linear-gradient(135deg, #0a2218, #1a4d32); }
+    .product-img-area.bg-2 { background: linear-gradient(135deg, #1a1a0a, #3d3d10); }
+    .product-img-area.bg-3 { background: linear-gradient(135deg, #0a1a2a, #1a3050); }
+    .product-img-area.bg-4 { background: linear-gradient(135deg, #1a0a18, #3d1040); }
+    .product-img-area.bg-5 { background: linear-gradient(135deg, #0a1a18, #103030); }
+    .product-img-area.bg-6 { background: linear-gradient(135deg, #1a100a, #3d2010); }
+
+    .product-badge-new {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--green-bright);
+      color: var(--dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .product-badge-hot {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .product-body {
+      padding: 24px 24px 28px;
+    }
+
+    .product-category {
+      font-size: 0.7rem;
+      color: var(--green-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .product-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .product-price span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400;
+      margin-left: 4px;
+    }
+
+    .btn-order {
+      background: linear-gradient(135deg, #128C7E, #25D366);
+      color: white;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-order:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(37,211,102,0.35);
+    }
+
+    /* ===================== BENEFITS ===================== */
+    #benefits {
+      padding: 100px 5%;
+      background: linear-gradient(180deg, transparent, rgba(19,77,46,0.15), transparent);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .benefit-card {
+      background: rgba(19,77,46,0.2);
+      border: 1px solid rgba(39,169,108,0.15);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-4px);
+      background: rgba(19,77,46,0.35);
+    }
+
+    .benefit-icon {
+      width: 54px; height: 54px;
+      background: linear-gradient(135deg, rgba(39,169,108,0.2), rgba(39,169,108,0.05));
+      border: 1px solid rgba(39,169,108,0.3);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+
+    .benefit-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .benefit-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ===================== TESTIMONIALS ===================== */
+    #testimonials {
+      padding: 100px 5%;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .testimonial-card {
+      background: linear-gradient(145deg, rgba(19,77,46,0.25), rgba(10,20,15,0.7));
+      border: 1px solid rgba(39,169,108,0.15);
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: var(--cream);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+      border: 2px solid rgba(39,169,108,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .author-name { font-weight: 600; font-size: 0.88rem; }
+    .author-loc { font-size: 0.72rem; color: var(--text-muted); }
+
+    /* ===================== CONTACT ===================== */
+    #contact {
+      padding: 100px 5%;
+      position: relative;
+    }
+
+    #contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(19,77,46,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .contact-method:hover { transform: translateX(4px); }
+
+    .contact-method.whatsapp {
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.25);
+    }
+
+    .contact-method.email {
+      background: rgba(39,169,108,0.08);
+      border: 1px solid rgba(39,169,108,0.2);
+    }
+
+    .contact-method-icon { font-size: 1.5rem; }
+
+    .contact-method-info strong {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .contact-method-info span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact form */
+    .contact-form {
+      background: linear-gradient(145deg, rgba(19,77,46,0.2), rgba(10,20,15,0.7));
+      border: 1px solid rgba(39,169,108,0.18);
+      border-radius: 24px;
+      padding: 40px 36px;
+    }
+
+    .contact-form h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(39,169,108,0.2);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--green-bright);
+      background: rgba(39,169,108,0.05);
+    }
+
+    .form-group textarea { height: 100px; resize: none; }
+    .form-group select option { background: #0a2218; }
+
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green-bright), var(--green-neon));
+      color: var(--dark);
+      border: none;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ===================== FLOATING WHATSAPP ===================== */
+    .float-whatsapp {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .float-wa-btn {
+      width: 58px; height: 58px;
+      background: linear-gradient(135deg, #128C7E, #25D366);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      animation: waPulse 2.5s infinite;
+      transition: transform 0.2s;
+    }
+
+    .float-wa-btn:hover { transform: scale(1.1); }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7); }
+    }
+
+    .float-wa-tooltip {
+      background: rgba(10,34,24,0.95);
+      border: 1px solid rgba(39,169,108,0.3);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 30px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .float-whatsapp:hover .float-wa-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--green-deep);
+      border-top: 1px solid rgba(39,169,108,0.15);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand .logo { font-size: 1.4rem; margin-bottom: 14px; display: block; }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 280px;
+      margin-bottom: 24px;
+    }
+
+    .social-links { display: flex; gap: 12px; }
+
+    .social-link {
+      width: 36px; height: 36px;
+      background: rgba(39,169,108,0.1);
+      border: 1px solid rgba(39,169,108,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      background: rgba(39,169,108,0.2);
+      border-color: var(--green-bright);
+    }
+
+    .footer-col h5 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-bright);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(39,169,108,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ===================== ANIMATIONS ===================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .hero-visual { display: none; }
+      .hero-content { max-width: 100%; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 2.6rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .float-whatsapp { bottom: 20px; right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Leaf Particles -->
+  <div id="leaves"></div>
+
+  <!-- Floating WhatsApp -->
+  <div class="float-whatsapp">
+    <span class="float-wa-tooltip">💬 Order on WhatsApp</span>
+    <a class="float-wa-btn" href="https://wa.me/93247127000" target="_blank" rel="noopener">💬</a>
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <a class="logo" href="#hero">Pure <span>&</span> Cure</a>
+    <ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-cta" href="https://wa.me/93247127000" target="_blank">Order Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌿 100% Natural · Chemical Free</div>
+      <h1 class="hero-title">
+        Nature's Power for a<br>
+        <span class="accent">Whiter</span> <span class="gold">Smile</span>
+      </h1>
+      <p class="hero-desc">Premium cosmetics crafted from nature's finest ingredients. Trusted by thousands across Pakistan for real, visible results.</p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#products">Shop Now</a>
+        <a class="btn-secondary" href="https://wa.me/93247127000" target="_blank">💬 WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-product-card">
+        <div class="product-jar-placeholder">🪥</div>
+        <div class="product-card-name">Charcoal Dental Cure Powder</div>
+        <div class="product-card-sub">Bestseller · Deep Clean & Whitening</div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">5K+</div><div class="stat-label">Happy Customers</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Natural</div></div>
+          <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="features-strip">
+    <div class="strip-item"><span class="strip-icon">🌿</span> 100% Natural Ingredients</div>
+    <div class="strip-item"><span class="strip-icon">🚫</span> Chemical Free Formula</div>
+    <div class="strip-item"><span class="strip-icon">🦷</span> Daily Oral Care Solution</div>
+    <div class="strip-item"><span class="strip-icon">🌱</span> Mint Fresh Confidence</div>
+    <div class="strip-item"><span class="strip-icon">🚚</span> Fast Delivery Pakistan</div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Collection</div>
+      <h2 class="section-title">Pure Ingredients,<br>Powerful Results</h2>
+      <p class="section-desc">Each product is carefully formulated with nature's finest ingredients for visible, lasting results.</p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-img-area bg-1">
+          🪥
+          <span class="product-badge-hot">🔥 Bestseller</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Oral Care</div>
+          <div class="product-name">Charcoal Dental Cure Powder</div>
+          <div class="product-desc">Activated charcoal formula that removes surface stains for a brighter, healthier smile. Supports gum health and freshens breath naturally.</div>
+          <div class="product-footer">
+            <div class="product-price">PKR 850 <span>/jar</span></div>
+            <a class="btn-order" href="https://wa.me/93247127000?text=Hi!%20I'd%20like%20to%20order%20Charcoal%20Dental%20Cure%20Powder" target="_blank">
+              💬 Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img-area bg-2">
+          🌟
+          <span class="product-badge-new">New</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Skin Care</div>
+          <div class="product-name">Brightening Face Serum</div>
+          <div class="product-desc">A lightweight, deeply nourishing serum that illuminates skin, fades dark spots, and delivers a naturally radiant glow.</div>
+          <div class="product-footer">
+            <div class="product-price">PKR 1,200 <span>/bottle</span></div>
+            <a class="btn-order" href="https://wa.me/93247127000?text=Hi!%20I'd%20like%20to%20order%20Brightening%20Face%20Serum" target="_blank">
+              💬 Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img-area bg-3">
+          💆
+        </div>
+        <div class="product-body">
+          <div class="product-category">Hair Care</div>
+          <div class="product-name">Herbal Hair Growth Oil</div>
+          <div class="product-desc">A rich blend of natural oils that nourish the scalp, reduce hair fall, and promote thick, lustrous hair growth.</div>
+          <div class="product-footer">
+            <div class="product-price">PKR 950 <span>/bottle</span></div>
+            <a class="btn-order" href="https://wa.me/93247127000?text=Hi!%20I'd%20like%20to%20order%20Herbal%20Hair%20Growth%20Oil" target="_blank">
+              💬 Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img-area bg-4">
+          🌹
+          <span class="product-badge-new">New</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Skin Care</div>
+          <div class="product-name">Rose Petal Face Wash</div>
+          <div class="product-desc">Gentle, pH-balanced cleanser infused with rose extracts. Cleanses deeply while keeping skin soft, hydrated, and refreshed.</div>
+          <div class="product-footer">
+            <div class="product-price">PKR 680 <span>/tube</span></div>
+            <a class="btn-order" href="https://wa.me/93247127000?text=Hi!%20I'd%20like%20to%20order%20Rose%20Petal%20Face%20Wash" target="_blank">
+              💬 Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img-area bg-5">
+          🫧
+        </div>
+        <div class="product-body">
+          <div class="product-category">Oral Care</div>
+          <div class="product-name">Whitening Charcoal Toothpaste</div>
+          <div class="product-desc">Advanced charcoal toothpaste for daily whitening, cavity protection, and long-lasting minty freshness.</div>
+          <div class="product-footer">
+            <div class="product-price">PKR 550 <span>/tube</span></div>
+            <a class="btn-order" href="https://wa.me/93247127000?text=Hi!%20I'd%20like%20to%20order%20Whitening%20Charcoal%20Toothpaste" target="_blank">
+              💬 Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img-area bg-6">
+          ✨
+          <span class="product-badge-hot">🔥 Popular</span>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Body Care</div>
+          <div class="product-name">Neem & Turmeric Body Scrub</div>
+          <div class="product-desc">A powerful natural exfoliant combining neem and turmeric to cleanse pores, brighten skin, and smooth rough texture.</div>
+          <div class="product-footer">
+            <div class="product-price">PKR 780 <span>/jar</span></div>
+            <a class="btn-order" href="https://wa.me/93247127000?text=Hi!%20I'd%20like%20to%20order%20Neem%20%26%20Turmeric%20Body%20Scrub" target="_blank">
+              💬 Order
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section id="benefits">
+    <div class="section-header reveal">
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">Crafted With Care,<br>Backed by Nature</h2>
+      <p class="section-desc">We believe beauty should never compromise your health. Every formula is clean, natural, and effective.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🌿</div>
+        <div class="benefit-title">100% Natural</div>
+        <div class="benefit-desc">All ingredients are sourced from nature — no harsh chemicals, parabens, or synthetic additives.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🛡️</div>
+        <div class="benefit-title">Dermatologist Safe</div>
+        <div class="benefit-desc">Formulated to be gentle on all skin types, including sensitive skin, without causing irritation.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">✅</div>
+        <div class="benefit-title">Proven Results</div>
+        <div class="benefit-desc">Trusted by thousands of customers across Pakistan with visible, measurable improvements.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">💚</div>
+        <div class="benefit-title">Eco-Friendly</div>
+        <div class="benefit-desc">Sustainably sourced, cruelty-free, and packaged with minimal environmental impact.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header reveal">
+      <div class="section-tag">Customer Reviews</div>
+      <h2 class="section-title">Real People,<br>Real Results</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"The Charcoal Dental Powder is absolutely amazing! My teeth are noticeably whiter after just two weeks. Will definitely repurchase!"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div><div class="author-name">Ayesha R.</div><div class="author-loc">Lahore, Pakistan</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"I've tried so many hair oils but this Herbal Oil is different — my hair fall has reduced so much. Highly recommend to everyone!"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨</div>
+          <div><div class="author-name">Usman K.</div><div class="author-loc">Karachi, Pakistan</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"The face serum is so lightweight and my skin glows! My dark spots are fading and I've received so many compliments. Love Pure & Cure!"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div><div class="author-name">Sana M.</div><div class="author-loc">Islamabad, Pakistan</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header reveal">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Order or Ask Us<br>Anything</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>We're Here to Help</h3>
+        <p>Have questions about a product or want to place a bulk order? Reach us instantly on WhatsApp or drop us an email — we respond within hours.</p>
+        <div class="contact-methods">
+          <a class="contact-method whatsapp" href="https://wa.me/93247127000" target="_blank" rel="noopener">
+            <span class="contact-method-icon">💬</span>
+            <div class="contact-method-info">
+              <strong>WhatsApp (Fastest)</strong>
+              <span>+93 247 127 000 — Available Daily</span>
+            </div>
+          </a>
+          <a class="contact-method email" href="mailto:moiezkhan209@gmail.com">
+            <span class="contact-method-icon">📧</span>
+            <div class="contact-method-info">
+              <strong>Email Us</strong>
+              <span>moiezkhan209@gmail.com</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h4>Send a Message</h4>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Ahmed Khan" id="fname"/>
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" placeholder="+92 300 0000000" id="fphone"/>
+        </div>
+        <div class="form-group">
+          <label>Product Interested In</label>
+          <select id="fproduct">
+            <option value="">Select a Product…</option>
+            <option>Charcoal Dental Cure Powder</option>
+            <option>Brightening Face Serum</option>
+            <option>Herbal Hair Growth Oil</option>
+            <option>Rose Petal Face Wash</option>
+            <option>Whitening Charcoal Toothpaste</option>
+            <option>Neem & Turmeric Body Scrub</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="fmsg" placeholder="Tell us what you need…"></textarea>
+        </div>
+        <button class="form-submit" onclick="sendWhatsApp()">Send via WhatsApp 💬</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#hero">Pure <span>&</span> Cure</a>
+        <p>Pure & Cure Cosmetics is your daily solution for a cleaner, whiter & healthier smile. Powered by nature, trusted for results.</p>
+        <div class="social-links">
+          <a class="social-link" href="https://wa.me/93247127000" target="_blank">💬</a>
+          <a class="social-link" href="mailto:moiezkhan209@gmail.com">📧</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#products">Charcoal Dental Powder</a></li>
+          <li><a href="#products">Brightening Face Serum</a></li>
+          <li><a href="#products">Herbal Hair Oil</a></li>
+          <li><a href="#products">Rose Face Wash</a></li>
+          <li><a href="#products">Charcoal Toothpaste</a></li>
+          <li><a href="#products">Neem Body Scrub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#benefits">Why Choose Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://wa.me/93247127000" target="_blank">Order on WhatsApp</a></li>
+          <li><a href="mailto:moiezkhan209@gmail.com">Email Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pure & Cure Cosmetics. All rights reserved.</span>
+      <span>Made with 🌿 for natural beauty</span>
+    </div>
+  </footer>
+
+  <script>
+    // Leaf particles
+    const leavesContainer = document.getElementById('leaves');
+    for (let i = 0; i < 12; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'leaf';
+      leaf.style.left = Math.random() * 100 + 'vw';
+      leaf.style.animationDelay = Math.random() * 8 + 's';
+      leaf.style.animationDuration = (6 + Math.random() * 6) + 's';
+      leaf.style.width = leaf.style.height = (5 + Math.random() * 8) + 'px';
+      leaf.style.opacity = 0;
+      leavesContainer.appendChild(leaf);
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // WhatsApp form
+    function sendWhatsApp() {
+      const name = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('fphone').value.trim();
+      const product = document.getElementById('fproduct').value;
+      const msg = document.getElementById('fmsg').value.trim();
+      if (!name) { alert('Please enter your name.'); return; }
+      const text = `Hi Pure & Cure! 👋\nName: ${name}\nPhone: ${phone || 'N/A'}\nProduct: ${product || 'General Inquiry'}\nMessage: ${msg || 'Please contact me.'}`;
+      window.open('https://wa.me/93247127000?text=' + encodeURIComponent(text), '_blank');
+    }
+  </script>
+</body>
+</html>
